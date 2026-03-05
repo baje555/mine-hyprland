@@ -1,0 +1,30 @@
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Sensitive info
+*.key
+*.pem
+.env
+.secrets
+*password*
+
+# Large files (optional - if you add wallpapers later)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.webm
+
+# Cache and temp
+.cache/
+*.log
+*.tmp
+
+# Backup files
+*backup*
+*.bak

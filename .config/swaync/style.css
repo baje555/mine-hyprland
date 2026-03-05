@@ -1,0 +1,428 @@
+@import '../../.cache/wal/colors-waybar.css';
+
+/* ================================
+   Catppuccin Mocha Color Scheme
+   ================================ */
+@define-color catppuccin-base      #1e1e2e;
+@define-color catppuccin-mantle    #181825;
+@define-color catppuccin-crust     #11111b;
+@define-color catppuccin-text      #cdd6f4;
+@define-color catppuccin-subtext0  #a6adc8;
+@define-color catppuccin-subtext1  #bac2de;
+@define-color catppuccin-surface0  #313244;
+@define-color catppuccin-surface1  #45475a;
+@define-color catppuccin-surface2  #585b70;
+@define-color catppuccin-overlay0  #6c7086;
+@define-color catppuccin-overlay1  #7f849c;
+@define-color catppuccin-overlay2  #9399b2;
+@define-color catppuccin-blue      #89b4fa;
+@define-color catppuccin-lavender  #b4befe;
+@define-color catppuccin-sapphire  #74c7ec;
+@define-color catppuccin-sky       #89dceb;
+@define-color catppuccin-teal      #94e2d5;
+@define-color catppuccin-green     #a6e3a1;
+@define-color catppuccin-yellow    #f9e2af;
+@define-color catppuccin-peach     #fab387;
+@define-color catppuccin-maroon    #eba0ac;
+@define-color catppuccin-red       #f38ba8;
+@define-color catppuccin-mauve     #cba6f7;
+@define-color catppuccin-pink      #f5c2e7;
+@define-color catppuccin-flamingo  #f2cdcd;
+@define-color catppuccin-rosewater #f5e0dc;
+
+@define-color text      @catppuccin-text;
+@define-color bg        @catppuccin-surface0;
+@define-color selected  @catppuccin-mauve;
+@define-color hover     alpha(@catppuccin-mauve, .4);
+
+/* ================================
+   Global
+   ================================ */
+* {
+    outline: none;
+    transition: 200ms;
+}
+
+/* ================================
+   Notifications
+   ================================ */
+.notification-row {
+    outline: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notification-row .notification-background .close-button {
+    background: transparent;
+    color: @text;
+    box-shadow: none;
+    margin: 2px 2px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 100%;
+    min-width: 24px;
+    min-height: 24px;
+}
+
+.notification-row .notification-background .close-button:hover {
+    background: @hover;
+    transition: background 0.15s ease-in-out;
+}
+
+.notification-row .notification-background .notification {
+    background: alpha(@catppuccin-base, .6);
+}
+
+.notification-row .notification-background .notification .notification-action,
+.notification-row .notification-background .notification .notification-default-action {
+    color: @text;
+}
+
+.notification-row .notification-background .notification .notification-action:hover,
+.notification-row .notification-background .notification .notification-default-action:hover {
+    background: @hover;
+}
+
+.notification-group .notification-group-headers {
+    margin: 10px 0;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+    font-size: 20px;
+    margin-left: 3px;
+}
+
+.notification-group.collapsed .notification-row .notification {
+    background-color: @background;
+}
+
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+    box-shadow: 0 0 0 1px alpha(@hover, 0.3),
+                0 1px 3px 1px alpha(@hover, 0.3),
+                0 2px 6px 2px alpha(@hover, 0.3);
+}
+
+/* ================================
+   Control Center
+   ================================ */
+.control-center {
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+    background: alpha(@catppuccin-base, .7);
+    border: 2px solid @catppuccin-mauve;
+}
+
+.control-center-clear-all {
+    background: @catppuccin-surface0;
+}
+
+.control-center-clear-all:hover {
+    background: alpha(@catppuccin-mauve, 0.3);
+}
+
+.control-center-clear-all:active {
+    background: @catppuccin-mauve;
+}
+
+/* ================================
+   Widgets
+   ================================ */
+
+/* Title widget */
+.widget-title {
+    background: none;
+    margin: 15px;
+}
+
+/* Do Not Disturb widget */
+.widget-dnd {
+    background: none;
+    margin: 0 15px;
+}
+
+.widget-dnd > switch {
+    background: @catppuccin-surface0;
+    font-size: initial;
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 2px;
+}
+
+.widget-dnd > switch:hover {
+    background: alpha(@catppuccin-mauve, 0.3);
+}
+
+.widget-dnd > switch:checked {
+    background: @catppuccin-mauve;
+}
+
+.widget-dnd > switch slider {
+    background: @catppuccin-text;
+    border-radius: 12px;
+}
+
+/* Buttons Grid */
+.widget-buttons-grid {
+    background-color: alpha(@catppuccin-surface0, 0.6);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: alpha(@catppuccin-surface0, 0.5);
+    border-radius: 12px;
+    min-width: 45px;
+    color: @catppuccin-text;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: alpha(@catppuccin-mauve, 0.3);
+    color: @catppuccin-mauve;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:active {
+    background: @catppuccin-mauve;
+    color: @catppuccin-base;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background: red;
+}
+
+/* ================================
+   MPRIS / Media Player
+   ================================ */
+@define-color mpris-album-art-overlay rgba(0, 0, 0, 0.55);
+@define-color mpris-button-hover rgba(0, 0, 0, 0.50);
+
+.widget-mpris {
+    background: none;
+}
+
+/* Ensure all MPRIS elements are visible */
+.widget-mpris * {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Specifically target control buttons container */
+.widget-mpris .widget-mpris-player > box,
+.widget-mpris .widget-mpris-player > box > box {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Force all buttons in MPRIS to be visible - catch-all rule */
+.widget-mpris button {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+}
+
+.widget-mpris .widget-mpris-player {
+    padding: 10px;
+    margin: 8px 15px;
+    background-color: @mpris-album-art-overlay;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.75);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+/* Ensure buttons are above album art */
+.widget-mpris .widget-mpris-player button {
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-title {
+    font-size: 16px;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-subtitle {
+    font-size: 14px;
+}
+
+/* MPRIS overlay buttons (Prev / Play / Next) */
+.widget-mpris .widget-mpris-player .mpris-overlay {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Alternative selector paths for MPRIS controls */
+.widget-mpris .widget-mpris-player > box:last-child,
+.widget-mpris .widget-mpris-player > box > box:last-child {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin-top: 8px;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay box {
+    margin: 0 4px;
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Target all possible button locations in MPRIS widget */
+.widget-mpris button,
+.widget-mpris .widget-mpris-player button,
+.widget-mpris .widget-mpris-player .mpris-overlay button,
+.widget-mpris .widget-mpris-player .mpris-overlay box > button,
+.widget-mpris .widget-mpris-player box > button,
+.widget-mpris .widget-mpris-player box button,
+.widget-mpris .widget-mpris-player > box button,
+.widget-mpris .widget-mpris-player > box > box button {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    margin: 0 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    padding: 0 !important;
+    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+}
+
+.widget-mpris button label,
+.widget-mpris .widget-mpris-player button label,
+.widget-mpris .widget-mpris-player .mpris-overlay button label,
+.widget-mpris .widget-mpris-player .mpris-overlay box > button label {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    font-family: inherit !important;
+}
+
+/* Icon images will be hidden by rules below - removed conflicting rules */
+
+/* ============================================
+   MPRIS Button Icons Fix - Ensure Icons Display
+   ============================================ */
+
+/* Make sure icon images are visible and properly sized */
+.widget-mpris button image,
+.widget-mpris .widget-mpris-player button image,
+.widget-mpris .widget-mpris-player .mpris-overlay button image,
+.widget-mpris .widget-mpris-player box button image {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    -gtk-icon-size: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+    color: #ffffff !important;
+}
+
+/* Ensure buttons show icons properly */
+.widget-mpris button,
+.widget-mpris .widget-mpris-player button {
+    -gtk-icon-source: -gtk-icontheme("media-playback-start-symbolic") !important;
+}
+
+.widget-mpris button:hover,
+.widget-mpris .widget-mpris-player button:hover,
+.widget-mpris .widget-mpris-player .mpris-overlay button:hover,
+.widget-mpris .widget-mpris-player .mpris-overlay box > button:hover,
+.widget-mpris .widget-mpris-player box button:hover,
+.widget-mpris .widget-mpris-player > box button:hover,
+.widget-mpris .widget-mpris-player > box > box button:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    transform: scale(1.1) !important;
+}
+
+.widget-mpris button:active,
+.widget-mpris .widget-mpris-player button:active,
+.widget-mpris .widget-mpris-player .mpris-overlay button:active,
+.widget-mpris .widget-mpris-player .mpris-overlay box > button:active,
+.widget-mpris .widget-mpris-player box button:active,
+.widget-mpris .widget-mpris-player > box button:active,
+.widget-mpris .widget-mpris-player > box > box button:active {
+    background: rgba(255, 255, 255, 0.4) !important;
+} 
+
+/* --- Start of Buttons Grid Customization (from your previous code) --- */
+@define-color purple rgb(138, 43, 226); 
+@define-color pink rgb(255, 105, 180); 
+@define-color dark-bg rgb(15, 10, 25); 
+@define-color surface rgba(40, 30, 55, 0.7); 
+@define-color text rgb(228, 228, 231); 
+@define-color transparent rgba(0, 0, 0, 0);
+
+/* Common button style */
+.widget-buttons-grid>flowbox>flowboxchild>button {
+    background: transparent;
+    border: 1px solid rgba(138, 43, 226, 0.2);
+    transition: all 0.2s ease;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button>label {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.2s ease;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button:hover>label {
+    color: @text;
+}
+
+/* Individual button customization using nth-child selectors */
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(1)>button{background: transparent; border: 1px solid rgba(138, 43, 226, 0.2);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(1)>button:hover{background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(138, 43, 226, 0.4); box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(1)>button>label{color: rgba(255, 255, 255, 0.7);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(1)>button:hover>label{color: @text;}
+
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(2)>button{background: transparent; border: 1px solid rgba(138, 43, 226, 0.2);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(2)>button:hover{background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(138, 43, 226, 0.4); box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(2)>button>label{color: rgba(255, 255, 255, 0.7);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(2)>button:hover>label{color: @text;}
+
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(3)>button{background: transparent; border: 1px solid rgba(138, 43, 226, 0.2);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(3)>button:hover{background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(138, 43, 226, 0.4); box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(3)>button>label{color: rgba(255, 255, 255, 0.7);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(3)>button:hover>label{color: @text;}
+
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(4)>button{background: transparent; border: 1px solid rgba(138, 43, 226, 0.2);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(4)>button:hover{background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(138, 43, 226, 0.4); box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(4)>button>label{color: rgba(255, 255, 255, 0.7);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(4)>button:hover>label{color: @text;}
+
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(5)>button{background: transparent; border: 1px solid rgba(138, 43, 226, 0.2);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(5)>button:hover{background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(138, 43, 226, 0.4); box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(5)>button>label{color: rgba(255, 255, 255, 0.7);}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(5)>button:hover>label{color: @text;}
+
+/* These nth-child selectors will not work for MPRIS controls unless they are part of the buttons-grid, 
+   but keeping the content here for completeness of your original CSS */
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(6)>button>label::after {
+    content: "⏮"; 
+}
+.widget-buttons-grid>flowbox>flowboxchild:nth-child(7)>button>label::after {
+    content: "⏭"; 
+}
